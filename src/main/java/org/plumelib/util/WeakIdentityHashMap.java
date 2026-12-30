@@ -13,6 +13,7 @@ import java.util.Map;
 import java.util.NoSuchElementException;
 import java.util.Set;
 import org.checkerframework.checker.lock.qual.GuardSatisfied;
+import org.checkerframework.checker.modifiability.qual.Modifiable;
 import org.checkerframework.checker.nullness.qual.NonNull;
 import org.checkerframework.checker.nullness.qual.Nullable;
 import org.checkerframework.checker.signedness.qual.UnknownSignedness;
@@ -163,7 +164,7 @@ public class WeakIdentityHashMap<K, V> extends AbstractMap<K, V> implements Map<
    * @throws IllegalArgumentException If the initial capacity is negative, or if the load factor is
    *     nonpositive
    */
-  public WeakIdentityHashMap(int initialCapacity, float loadFactor) {
+  public @Modifiable WeakIdentityHashMap(int initialCapacity, float loadFactor) {
     if (initialCapacity < 0)
       throw new IllegalArgumentException("Illegal Initial Capacity: " + initialCapacity);
     if (initialCapacity > MAXIMUM_CAPACITY) initialCapacity = MAXIMUM_CAPACITY;
@@ -186,7 +187,7 @@ public class WeakIdentityHashMap<K, V> extends AbstractMap<K, V> implements Map<
    * @param initialCapacity the initial capacity of the <code>WeakIdentityHashMap</code>
    * @throws IllegalArgumentException If the initial capacity is negative
    */
-  public WeakIdentityHashMap(int initialCapacity) {
+  public @Modifiable WeakIdentityHashMap(int initialCapacity) {
     this(initialCapacity, DEFAULT_LOAD_FACTOR);
   }
 
@@ -194,7 +195,7 @@ public class WeakIdentityHashMap<K, V> extends AbstractMap<K, V> implements Map<
    * Constructs a new, empty <code>WeakIdentityHashMap</code> with the default initial capacity (16)
    * and the default load factor (0.75).
    */
-  public WeakIdentityHashMap() {
+  public @Modifiable WeakIdentityHashMap() {
     this.loadFactor = DEFAULT_LOAD_FACTOR;
     threshold = DEFAULT_INITIAL_CAPACITY;
     @SuppressWarnings("unchecked")
@@ -213,7 +214,7 @@ public class WeakIdentityHashMap<K, V> extends AbstractMap<K, V> implements Map<
    * @since 1.3
    */
   @SuppressWarnings("this-escape") // call to putAll doesn't leak `this`
-  public WeakIdentityHashMap(Map<? extends K, ? extends V> t) {
+  public @Modifiable WeakIdentityHashMap(Map<? extends K, ? extends V> t) {
     this(Math.max((int) (t.size() / DEFAULT_LOAD_FACTOR) + 1, 16), DEFAULT_LOAD_FACTOR);
     putAll(t);
   }
